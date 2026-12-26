@@ -1,23 +1,16 @@
 import type { MetadataRoute } from "next";
+import { services } from "@/lib/services";
+import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = "https://www.meridiangrid.in";
-
-  const routes = [
-    "",
+  return [
+    "/",
+    "/services",
+    ...services.map((s) => `/services/${s.slug}`),
+    "/work",
+    "/it-company-vadodara",
+    "/international",
     "/contact",
     "/privacy",
-    "/services/web-design",
-    "/services/software-development",
-    "/services/google-workspace",
-    "/services/appsheet",
-    "/services/cloud",
-  ];
-
-  return routes.map((route) => ({
-    url: `${siteUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: route === "" ? 1 : 0.7,
-  }));
+  ].map((path) => ({ url: new URL(path, site.url).toString() }));
 }

@@ -1,104 +1,87 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { cn } from "@/lib/utils";
+import "./globals.css";
+import { serviceGroups, services } from "@/lib/services";
+import { site } from "@/lib/site";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import JsonLd from "./components/JsonLd";
+import LeadTracking from "./components/LeadTracking";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-heading" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
-
-const siteUrl = "https://www.meridiangrid.in";
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "MeridianGrid — Engineering Modern Digital Products & Enterprise Cloud Solutions",
-    template: "%s | MeridianGrid",
-  },
-  description:
-    "MeridianGrid is a premier technology solutions studio based in Vadodara, India, serving clients across Europe & global markets. Custom software, Google Workspace Enterprise, AppSheet apps, Cloud Infrastructure & AI Automations.",
-  keywords:
-    "custom software development, Google Cloud Partner, Google Workspace Enterprise, AppSheet, Firebase, AI Automations, Next.js agency, web design, Vadodara, Europe, technology solutions",
-  alternates: {
-    canonical: "/",
-  },
-  icons: {
-    icon: [
-      { url: "/icon.png", type: "image/png" },
-      { url: "/favicon.png", type: "image/png" },
-    ],
-    apple: [{ url: "/apple-icon.png", type: "image/png" }],
-    shortcut: ["/favicon.png"],
-  },
-  openGraph: {
-    title: "MeridianGrid — Engineering Modern Digital Products & Enterprise Cloud Solutions",
-    description:
-      "Global Engineering Standards, Seamless Timezone Alignment. From Vadodara to Europe & Worldwide.",
-    url: siteUrl,
-    siteName: "MeridianGrid Studio",
-    locale: "en_US",
-    type: "website",
-    images: [{ url: "/favicon.png" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "MeridianGrid — Engineering Modern Digital Products & Enterprise Cloud Solutions",
-    description:
-      "Global Engineering Standards, Seamless Timezone Alignment. From Vadodara to Europe & Worldwide.",
-    images: ["/favicon.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL(site.url),
+  title: { default: "MeridianGrid", template: "%s | MeridianGrid" },
+  applicationName: "MeridianGrid",
+  formatDetection: { telephone: false },
 };
 
-const organizationJsonLd = {
+export const viewport: Viewport = { themeColor: "#071f4d" };
+
+const business = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "MeridianGrid",
-  url: siteUrl,
-  logo: `${siteUrl}/logo.png`,
-  image: `${siteUrl}/logo.png`,
-  description:
-    "MeridianGrid is a premier technology solutions studio based in Vadodara, India, offering custom software development, Google Workspace Enterprise, AppSheet applications, cloud infrastructure, and AI automations.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Vadodara",
-    addressRegion: "Gujarat",
-    addressCountry: "IN",
-  },
-  telephone: "+91-80004-03090",
-  email: "hello@meridiangrid.in",
-  areaServed: ["IN", "Europe", "Global"],
-  sameAs: ["https://github.com/MeridianGrid"],
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#business`,
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}/logo.png`,
+      image: `${site.url}/opengraph-image`,
+      description:
+        "IT company in Vadodara, India. Websites, SEO, custom software, AppSheet apps, AI automation, Google Workspace, cloud and IT support for businesses in India and abroad.",
+      telephone: "+918000403090",
+      email: site.email,
+      founder: { "@type": "Person", name: site.owner },
+      address: { "@type": "PostalAddress", addressLocality: "Vadodara", addressRegion: "Gujarat", addressCountry: "IN" },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "09:00",
+        closes: "19:00",
+      },
+      areaServed: [
+        { "@type": "City", name: "Vadodara" },
+        { "@type": "Country", name: "India" },
+        "Worldwide",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "IT services",
+        itemListElement: services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.name, url: `${site.url}/services/${s.slug}` },
+        })),
+      },
+      sameAs: ["https://github.com/MeridianGrid"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      inLanguage: "en",
+      publisher: { "@id": `${site.url}/#business` },
+    },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={cn(
-        "h-full scroll-smooth dark",
-        inter.variable,
-        jakarta.variable,
-        jetbrainsMono.variable
-      )}
-    >
-      <body className="min-h-full flex flex-col bg-slate-950 text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 antialiased font-sans">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
-        {children}
+    <html lang="en" className={archivo.variable}>
+      <body className="font-sans">
+        <a href="#main" className="btn btn-navy sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:px-5 focus:py-3">
+          Skip to content
+        </a>
+        <Header groups={serviceGroups.map((g) => ({ name: g.name, items: g.items.map(({ slug, name }) => ({ slug, name })) }))} />
+        <main id="main">{children}</main>
+        <Footer />
+        <JsonLd data={business} />
+        <LeadTracking />
       </body>
       <GoogleAnalytics gaId="G-NL0E3105NF" />
     </html>
   );
 }
-
