@@ -81,7 +81,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <JsonLd data={business} />
         <LeadTracking />
       </body>
-      <GoogleAnalytics gaId="G-NL0E3105NF" />
+      <GoogleAnalytics gaId="G-5LJFH0R4TV" />
     </html>
   );
 }
