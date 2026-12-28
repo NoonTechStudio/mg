@@ -17,7 +17,7 @@ export default function WorkPage() {
     <>
       <PageHero
         title="Real work you can click on"
-        intro="Every project here is live. Open it on your phone, try the menu, see how fast it loads. That tells you more than anything we could write about ourselves."
+        intro="Every client website and product here is live. Open one on your phone, try the menu, see how fast it loads. That tells you more than anything we could write about ourselves."
         crumbs={[{ name: "Our work", href: "/work" }]}
       />
       <section className="section">

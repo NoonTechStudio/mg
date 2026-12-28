@@ -65,12 +65,12 @@ export const clients = [
   },
 ];
 
-/** Complete designs by trade. Not client work, so the page never calls them that. */
+/** Complete designs by trade, shown under neutral names. Not client work, so the page never calls them that. */
 export const designs = [
-  { name: "Hotels", what: "Rooms, dates and direct booking", url: "https://kinarahotel.meridiangrid.in", image: "/work/hotel-phone.webp" },
-  { name: "Island holidays", what: "A trip planner that starts the enquiry", url: "https://demo-at-ten.vercel.app", image: "/work/island-tours-phone.webp" },
-  { name: "Tour packages", what: "Itinerary, inclusions and price per person", url: "https://travel-stop.meridiangrid.in/package/singapore-malaysia", image: "/work/holiday-packages-phone.webp" },
-  { name: "Treks and adventure", what: "Trips sorted by place and difficulty", url: "https://demo-tc-eta.vercel.app", image: "/work/trekking-phone.webp" },
+  { name: "Hotels", what: "Rooms, dates and direct booking", image: "/work/hotel-design.webp" },
+  { name: "Island holidays", what: "A trip planner that starts the enquiry", image: "/work/island-tours-design.webp" },
+  { name: "Tour packages", what: "Itinerary, inclusions and price per person", image: "/work/holiday-packages-design.webp" },
+  { name: "Treks and adventure", what: "Trips sorted by place and difficulty", image: "/work/trekking-design.webp" },
 ];
 
 export const products = [
