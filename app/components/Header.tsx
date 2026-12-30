@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Phone } from "lucide-react";
 import { site, whatsapp } from "@/lib/site";
 import WhatsAppIcon from "./WhatsAppIcon";
 
@@ -12,6 +12,7 @@ const nav = [
   { name: "Our work", href: "/work" },
   { name: "In Vadodara", href: "/it-company-vadodara" },
   { name: "Outside India", href: "/international" },
+  { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -23,7 +24,7 @@ export default function Header({ groups }: { groups: Group[] }) {
   const close = () => setOpen(null);
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const pill = (href: string) =>
-    `flex min-h-11 items-center rounded-lg px-3 font-semibold text-navy transition-colors hover:bg-mist xl:px-4 ${isCurrent(href) ? "bg-mist" : ""}`;
+    `flex min-h-11 items-center whitespace-nowrap rounded-lg px-2.5 font-semibold text-navy transition-colors hover:bg-mist xl:px-3.5 ${isCurrent(href) ? "bg-mist" : ""}`;
 
   return (
     <header
@@ -54,6 +55,7 @@ export default function Header({ groups }: { groups: Group[] }) {
               ))}
             </ul>
             <a href={whatsapp()} className="btn btn-teal mt-8 w-full"><WhatsAppIcon />WhatsApp {site.phone}</a>
+            <a href={site.phoneHref} className="btn mt-3 w-full border-2 border-white/40 text-white"><Phone className="size-5" aria-hidden="true" />Call us</a>
           </nav>
         </div>
       )}
@@ -116,9 +118,13 @@ export default function Header({ groups }: { groups: Group[] }) {
           </nav>
 
           <div className="flex items-center gap-1">
-            <a href={whatsapp()} className="btn btn-navy min-h-12 px-3.5 text-base sm:px-5">
+            {/* Very narrow phones have no room for it here; the menu and footer have it too. */}
+            <a href={site.phoneHref} aria-label={`Call ${site.phone}`} className="hidden size-12 place-items-center rounded-lg text-navy transition-colors hover:bg-mist min-[375px]:grid">
+              <Phone className="size-5" aria-hidden="true" />
+            </a>
+            <a href={whatsapp()} className="btn btn-navy min-h-12 whitespace-nowrap px-3.5 text-base sm:max-lg:px-5 xl:px-5">
               <WhatsAppIcon />
-              <span className="sr-only sm:not-sr-only">WhatsApp us</span>
+              <span className="sr-only sm:max-lg:not-sr-only xl:not-sr-only">WhatsApp us</span>
             </a>
             <button
               type="button"

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
+import { guides } from "@/lib/guides";
 import { getService, services } from "@/lib/services";
 import { pageMeta, site, whatsapp } from "@/lib/site";
 import { clients } from "@/lib/work";
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
+  const guide = guides.find((g) => g.service === s.slug);
   const message = `Hi MeridianGrid, I need help with ${s.name}. `;
 
   return (
@@ -86,7 +88,10 @@ export default async function ServicePage({ params }: Props) {
 
       <section className="section">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <h2>Common questions</h2>
+          <div>
+            <h2>Common questions</h2>
+            {guide && <p className="mt-5">Free guide: <Link href={`/guides/${guide.slug}`} className="link">{guide.title}</Link></p>}
+          </div>
           <Faqs items={s.faqs} />
         </div>
         <div className="wrap mt-16">

@@ -168,6 +168,7 @@ export default function HomePage() {
             <p className="mt-5">
               Registered business. GSTIN {site.gstin}, Udyam {site.udyam}.
             </p>
+            <Link href="/about" className="link mt-3 inline-flex min-h-11 items-center">About MeridianGrid</Link>
           </div>
           <Faqs items={faqs} />
         </div>

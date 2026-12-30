@@ -10,6 +10,8 @@ const company = [
   { name: "Our work", href: "/work" },
   { name: "IT company in Vadodara", href: "/it-company-vadodara" },
   { name: "Clients outside India", href: "/international" },
+  { name: "About", href: "/about" },
+  { name: "Guides", href: "/guides" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -25,6 +27,10 @@ export default function Footer() {
             <a href={whatsapp()} className={`${big} border-t`}>
               <span><span className="sr-only">WhatsApp </span>{site.phone}</span>
               <span className="flex items-center gap-2 text-base font-semibold tracking-normal text-teal"><span className="hidden sm:inline" aria-hidden="true">WhatsApp</span><ArrowUpRight className="size-6 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" /></span>
+            </a>
+            <a href={site.phoneHref} className={big}>
+              <span>Call us</span>
+              <span className="flex items-center gap-2 text-base font-semibold tracking-normal text-teal"><span className="hidden sm:inline" aria-hidden="true">Phone</span><ArrowUpRight className="size-6 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" /></span>
             </a>
             <a href={`mailto:${site.email}`} className={big}>
               <span className="min-w-0 break-words">{site.email}</span>
